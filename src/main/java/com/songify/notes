@@ -1,0 +1,13 @@
+[v] Zamienić ogólne DTO na Update/CreateDto na displayDto
+  [v] song
+  [v] album
+  [v] artist
+[v] Dodać możliwość przypisania piosenki do albumu
+[v] Mogę zrobić metody findById a potem metody delete/update które przyjmują pobrany obiekt zamiast deleteById
+[v] Dodać filtry dla albumów
+[] Dodać paginację do Songs
+
+
+
+
+/songs
