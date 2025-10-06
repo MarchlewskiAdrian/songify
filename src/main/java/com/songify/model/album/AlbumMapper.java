@@ -42,7 +42,6 @@ public class AlbumMapper {
                                                 ArtistEntity artistEntity) {
         return new AlbumEntity(dto.title(),
                 artistEntity,
-                List.of(),
                 dto.releaseDate(),
                 dto.genre());
     }

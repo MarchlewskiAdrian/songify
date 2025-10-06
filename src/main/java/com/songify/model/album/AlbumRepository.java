@@ -9,8 +9,6 @@ import java.util.List;
 
 public interface AlbumRepository extends CrudRepository<AlbumEntity, Long>, JpaSpecificationExecutor<AlbumEntity> {
 
-    List<AlbumEntity> getByArtist_Id(Long artistId);
-
     default List<AlbumEntity> findByFilter(AlbumFilter filter) {
         Specification<AlbumEntity> spec = Specification.where(null);
 
@@ -29,6 +27,5 @@ public interface AlbumRepository extends CrudRepository<AlbumEntity, Long>, JpaS
 
         return findAll(spec);
     }
-
 
 }

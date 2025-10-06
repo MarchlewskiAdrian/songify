@@ -1,10 +1,10 @@
 package com.songify.controller;
 
-import com.songify.service.SongService;
 import com.songify.model.song.edit.SongAddDto;
 import com.songify.model.song.edit.SongAssignToAlbumDto;
 import com.songify.model.song.edit.SongEditDto;
 import com.songify.model.song.view.SongSummaryDto;
+import com.songify.service.SongService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -59,14 +59,10 @@ class SongController {
         return songService.getById(id);
     }
 
-
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<Void> delete(@PathVariable Long id) {
-//        songRepository.findById(id)
-//                .orElseThrow(() -> new SongNotFoundException("Song with given id does not exist"));
-//
-//        songRepository.deleteById(id);
-//        return ResponseEntity.noContent().build();
-//    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        songService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }

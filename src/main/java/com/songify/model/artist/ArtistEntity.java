@@ -1,11 +1,16 @@
 package com.songify.model.artist;
 
+import com.songify.model.album.AlbumEntity;
+import com.songify.model.song.SongEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -25,6 +30,12 @@ public class ArtistEntity {
     private String lastName;
     private String origin;
 
+    @OneToMany(mappedBy = "artist")
+    private List<AlbumEntity> albums = new ArrayList<>();
+
+    @OneToMany(mappedBy = "artist")
+    private List<SongEntity> songs = new ArrayList<>();
+
     public ArtistEntity(String nickname,
                         String firstName,
                         String lastName,
@@ -34,6 +45,7 @@ public class ArtistEntity {
         this.lastName = lastName;
         this.origin = origin;
     }
+
 }
 
 

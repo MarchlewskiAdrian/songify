@@ -43,8 +43,8 @@ public class SongService {
 
     @Transactional
     public SongSummaryDto add(SongAddDto body) {
-        ArtistEntity artistEntity = artistRepository.findByNickname(body.artistNickname())
-                .orElseThrow(() -> new ArtistNotFoundException("Artist with given nickname does not exist"));
+        ArtistEntity artistEntity = artistRepository.findById(body.artistId())
+                .orElseThrow(() -> new ArtistNotFoundException("Artist with given id does not exist"));
 
         AlbumEntity albumEntity = null;
         if (body.albumId() != null) {
@@ -95,6 +95,13 @@ public class SongService {
         songEntity.setAlbum(albumEntity);
 
         return SongMapper.mapEntityToSummary(songEntity);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        SongEntity songEntity = songRepository.findById(id)
+                .orElseThrow(() -> new SongNotFoundException("Song with given id does not exist"));
+        songRepository.delete(songEntity);
     }
 
 }

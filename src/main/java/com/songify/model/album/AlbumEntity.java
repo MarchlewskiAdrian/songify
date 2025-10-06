@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @Entity
 @Getter
+@Setter
 @Table(name = "album")
 @NoArgsConstructor
 public class AlbumEntity {
@@ -28,7 +30,7 @@ public class AlbumEntity {
     @JoinColumn(name = "artist_id", nullable = false)
     private ArtistEntity artist;
 
-    @OneToMany(mappedBy = "album", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "album")
     private List<SongEntity> songs = new ArrayList<>();
 
     private LocalDate releaseDate;
@@ -36,12 +38,10 @@ public class AlbumEntity {
 
     public AlbumEntity(String title,
                        ArtistEntity artist,
-                       List<SongEntity> songs,
                        LocalDate releaseDate,
                        String genre) {
         this.title = title;
         this.artist = artist;
-        this.songs = songs;
         this.releaseDate = releaseDate;
         this.genre = genre;
     }

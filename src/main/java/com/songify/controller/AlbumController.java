@@ -7,6 +7,7 @@ import com.songify.model.album.view.AlbumFilter;
 import com.songify.model.album.view.AlbumSummaryDto;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,6 +37,12 @@ public class AlbumController {
     @PostMapping
     public AlbumDetailsDto add(@RequestBody AlbumAddDto body) {
         return albumService.add(body);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        albumService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
